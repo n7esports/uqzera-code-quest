@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UQZERA CODE QUEST — Academy of Web &amp; AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Fira+Code:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <section id="screen-home" class="screen-home">
+    <svg class="home-bg-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#172554" />
+          <stop offset="58%" stop-color="#1e3a8a" />
+          <stop offset="100%" stop-color="#090e1c" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#skyGrad)" />
+      <circle cx="960" cy="125" r="52" fill="#fef08a" opacity="0.88" />
+      <path d="M820 440 L820 330 L840 310 L860 330 L860 360 L895 360 L895 290 L920 265 L945 290 L945 360 L980 360 L980 320 L1000 300 L1020 320 L1020 440 Z" fill="#0f172a" opacity="0.9" />
+      <path d="M0 520 L220 390 L460 500 L720 350 L980 470 L1200 380 L1200 700 L0 700 Z" fill="#0f172a" opacity="0.88" />
+      <path d="M0 580 Q320 510 640 575 T1200 540 L1200 700 L0 700 Z" fill="#064e3b" opacity="0.78" />
+    </svg>
+
+    <div class="home-center-box">
+      <div class="home-crest-wrap">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <path d="M18 3L31 9V18C31 26.2 25.4 31.8 18 34C10.6 31.8 5 26.2 5 18V9L18 3Z" fill="#d99b26" stroke="#fff3b0" stroke-width="2"/>
+          <path d="M13 18L17 22L24 14" stroke="#241106" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1 class="home-main-title">UQZERA CODE QUEST</h1>
+      <div class="home-subtitle-ribbon">The Lost Kingdom of Code &amp; AI</div>
+      <p class="home-tagline">
+        Complete comprehensive classes across Frontend, Backend &amp; AI languages, build <strong>3 Real Niche Websites</strong>, defeat the <strong>Final Graduation Boss</strong>, and earn your verified certificate.
+      </p>
+
+      <div class="home-pipeline-strip">
+        <div class="pipeline-pill">1. Complete All Classes</div>
+        <div class="pipeline-pill">2. Build 3 Niche Sites</div>
+        <div class="pipeline-pill">3. Final Boss Exam</div>
+        <div class="pipeline-pill">4. Official Certificate</div>
+      </div>
+
+      <div class="home-menu-stack">
+        <button class="rpg-btn-green" id="btn-home-start">Start Adventure (All 13 Language Courses)</button>
+        <button class="rpg-btn-blue" id="btn-home-continue">Continue Current Classroom</button>
+        <div class="home-menu-row">
+          <button class="rpg-btn-blue" id="btn-home-profile">Student Profile</button>
+          <button class="rpg-btn-gold" id="btn-home-shop">Academy Gold Shop</button>
+        </div>
+        <div class="home-menu-row">
+          <button class="rpg-btn-blue" id="btn-home-certificates">Certificates &amp; Demo</button>
+          <button class="rpg-btn-gold" id="btn-home-settings">Academy Settings</button>
+        </div>
+      </div>
+
+      <div class="home-status-pill" id="home-status-bar">Player: Student | Level: 1 | XP: 0/100 | Gold: 250</div>
+    </div>
+  </section>
+
+  <section id="screen-courses" class="screen-courses hidden">
+    <header class="top-wood-bar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="rpg-btn-gold" id="btn-courses-home" style="padding:0.45rem 0.9rem;font-size:0.85rem;">Home</button>
+        <span class="bar-title">Choose Your Language &amp; Complete Syllabus</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <button class="rpg-btn-gold" id="btn-courses-shop" style="padding:0.42rem 0.85rem;font-size:0.82rem;">Shop</button>
+        <span class="xp-pill" id="courses-xp-badge">Lv. 1 | XP: 0/100 | Gold: 250</span>
+      </div>
+    </header>
+    <div class="catalog-container">
+      <div class="filter-tabs" id="course-filter-tabs">
+        <button class="filter-btn active" data-filter="ALL">All Languages (13)</button>
+        <button class="filter-btn" data-filter="Frontend Web">Frontend Web</button>
+        <button class="filter-btn" data-filter="Backend Web">Backend Web</button>
+        <button class="filter-btn" data-filter="AI & Machine Learning">AI &amp; Machine Learning</button>
+      </div>
+      <div class="course-grid" id="course-grid"></div>
+    </div>
+  </section>
+
+  <section id="screen-classroom" class="screen-classroom hidden">
+    <header class="top-wood-bar">
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <button class="rpg-btn-gold" id="btn-classroom-courses" style="padding:0.45rem 0.9rem;font-size:0.85rem;">All Courses</button>
+        <span class="bar-title" id="classroom-course-title">HTML5 Academy</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+        <button class="rpg-btn-blue" id="btn-toggle-lang" style="padding:0.42rem 0.82rem;font-size:0.8rem;">Roman Urdu + EN</button>
+        <button class="rpg-btn-gold" id="btn-classroom-shop" style="padding:0.42rem 0.82rem;font-size:0.8rem;">Shop</button>
+        <span class="xp-pill" id="classroom-xp-badge">Lv. 1 | XP: 0/100 | Gold: 250</span>
+      </div>
+    </header>
+
+    <div class="classroom-layout">
+      <aside class="classroom-sidebar">
+        <div class="sidebar-course-box">
+          <div id="sidebar-course-name" style="font-family:var(--font-fantasy);font-weight:900;color:#ffd966;font-size:1rem;">HTML5</div>
+          <div id="sidebar-course-meta" style="font-size:0.78rem;color:#cbd5e1;font-weight:700;margin-top:0.2rem;">Frontend Web | Beginner</div>
+        </div>
+        <input type="text" id="sidebar-topic-search" class="sidebar-search-input" placeholder="Search class topics..." />
+        <div id="sidebar-class-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+        <div class="graduation-hub-card">
+          <div style="font-family:var(--font-fantasy);font-size:0.85rem;font-weight:900;color:#ffd966;">Course Graduation Hub</div>
+          <div id="sidebar-grad-status" style="font-size:0.75rem;color:#e2e8f0;font-weight:700;line-height:1.4;">Complete classes, build 3 Niche Websites, pass the Final Exam &amp; claim Certificate.</div>
+          <button class="rpg-btn-gold" id="btn-sidebar-niches" style="font-size:0.8rem;padding:0.52rem 0.75rem;">1. Build 3 Niche Websites (0/3)</button>
+          <button class="rpg-btn-green" id="btn-sidebar-final-exam" style="font-size:0.8rem;padding:0.52rem 0.75rem;">2. Final Graduation Exam</button>
+          <button class="rpg-btn-blue" id="btn-sidebar-certificate" style="font-size:0.8rem;padding:0.52rem 0.75rem;">3. Claim Official Certificate</button>
+        </div>
+      </aside>
+
+      <main class="classroom-main-scroll" id="classroom-main-scroll">
+        <div class="parchment-card">
+          <div id="lesson-step-label" style="font-size:0.78rem;font-weight:900;color:#92400e;letter-spacing:0.05em;">CLASS 1</div>
+          <h2 id="lesson-title" style="font-family:var(--font-fantasy);font-size:1.45rem;font-weight:900;margin:0.25rem 0 0.65rem;">Class 1</h2>
+          <p id="lesson-overview" style="font-size:0.96rem;line-height:1.6;font-weight:700;color:#241205;"></p>
+        </div>
+
+        <div class="history-grid">
+          <div class="parchment-card">
+            <h3 style="font-family:var(--font-fantasy);font-size:1rem;color:#78350f;margin-bottom:0.4rem;">Who Created It</h3>
+            <p id="lesson-creator" style="font-size:0.9rem;line-height:1.55;font-weight:700;"></p>
+          </div>
+          <div class="parchment-card">
+            <h3 style="font-family:var(--font-fantasy);font-size:1rem;color:#78350f;margin-bottom:0.4rem;">Why It Was Created</h3>
+            <p id="lesson-purpose" style="font-size:0.9rem;line-height:1.55;font-weight:700;"></p>
+          </div>
+        </div>
+
+        <div class="anim-dark-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <span style="font-family:var(--font-fantasy);color:#ffd966;font-weight:900;font-size:0.98rem;">How This Code Works Under the Hood (Step-by-Step Animation)</span>
+            <div style="display:flex;gap:0.45rem;">
+              <button class="rpg-btn-green" id="btn-anim-play" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Pause</button>
+              <button class="rpg-btn-blue" id="btn-anim-next" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Next Step</button>
+              <button class="rpg-btn-gold" id="btn-anim-replay" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Replay</button>
+            </div>
+          </div>
+          <div class="anim-split">
+            <div class="anim-code-pane" id="anim-code-lines"></div>
+            <div class="anim-stage-pane" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.65rem;">
+              <div id="anim-diagram-box" style="background:#1e293b;border:1.5px solid #38bdf8;border-radius:8px;padding:0.7rem;color:#7dd3fc;font-weight:700;"></div>
+              <div id="anim-caption-box" style="color:#e2e8f0;font-family:var(--font-ui);font-size:0.86rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="parchment-card">
+          <div class="steps-progress-bar">
+            <span class="step-chip done" id="chip-step-1">1. Class Studied</span>
+            <span class="step-chip" id="chip-step-2">2. Guided Practice</span>
+            <span class="step-chip" id="chip-step-3">3. Monster Test</span>
+            <span class="step-chip" id="chip-step-4">4. Niche Website Hub</span>
+          </div>
+          <div class="action-buttons-grid">
+            <button class="rpg-btn-blue" id="btn-open-practice">Step 2: Guided Practice (VS Code)</button>
+            <button class="rpg-btn-green" id="btn-open-battle">Step 3: Class Test (Defeat Monster)</button>
+            <button class="rpg-btn-gold" id="btn-open-niche-hub">Step 4: Build 3 Niche Websites</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section id="screen-battle" class="screen-battle hidden">
+    <header class="top-wood-bar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="rpg-btn-gold" id="btn-battle-back" style="padding:0.45rem 0.9rem;font-size:0.85rem;">Back to Class</button>
+        <span class="bar-title" id="battle-header-title">Class Test: Defeat the Monster</span>
+      </div>
+      <span class="xp-pill" id="battle-timer-badge">Time Left: 05:00</span>
+    </header>
+
+    <div class="battle-arena-wrap">
+      <div class="battle-stage-card">
+        <div class="combatant-box">
+          <svg width="78" height="78" viewBox="0 0 80 80" style="margin:0 auto 0.35rem;display:block;">
+            <polygon id="hero-crown-svg" class="hidden" points="24,18 32,8 40,16 48,8 56,18" fill="#ffd966" stroke="#b45309" stroke-width="2" />
+            <circle cx="40" cy="30" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5" />
+            <rect x="24" y="45" width="32" height="26" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5" />
+            <rect id="hero-sword-svg" x="60" y="24" width="6" height="36" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+          </svg>
+          <div id="battle-hero-name" style="font-weight:900;color:#93c5fd;">Hero Student</div>
+          <div class="hp-bar-outer"><div class="hp-bar-hero" id="hero-hp-bar" style="width:100%;"></div></div>
+          <div id="hero-hp-text" style="font-size:0.78rem;font-weight:800;margin-top:0.25rem;">HP: 100/100</div>
+        </div>
+
+        <div style="font-family:var(--font-fantasy);font-size:1.55rem;font-weight:900;color:#ffd966;text-align:center;">VS</div>
+
+        <div class="combatant-box">
+          <svg width="78" height="78" viewBox="0 0 80 80" style="margin:0 auto 0.35rem;display:block;">
+            <rect x="18" y="20" width="44" height="44" rx="14" fill="#16a34a" stroke="#14532d" stroke-width="3" />
+            <circle cx="31" cy="36" r="5" fill="#fef08a" />
+            <circle cx="49" cy="36" r="5" fill="#fef08a" />
+            <path d="M28 52 Q40 44 52 52" stroke="#7f1d1d" stroke-width="3.5" fill="none" />
+          </svg>
+          <div id="battle-boss-name" style="font-weight:900;color:#fca5a5;">Syntax Goblin</div>
+          <div class="hp-bar-outer"><div class="hp-bar-boss" id="boss-hp-bar" style="width:100%;"></div></div>
+          <div id="boss-hp-text" style="font-size:0.78rem;font-weight:800;margin-top:0.25rem;">HP: 100%</div>
+        </div>
+      </div>
+
+      <div class="battle-editor-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <h3 id="battle-mission-heading" style="font-family:var(--font-fantasy);font-size:1.08rem;color:#78350f;">Boss Mission (Write Complete Code From Scratch)</h3>
+          <button class="rpg-btn-red" id="btn-battle-clear" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Clear Editor</button>
+        </div>
+        <p id="battle-prompt-text" style="font-weight:800;font-size:0.92rem;line-height:1.5;"></p>
+        <textarea id="battle-code-input" class="battle-textarea" spellcheck="false" placeholder="Write your complete code from scratch here..."></textarea>
+        <div id="battle-feedback-box" class="hidden" style="border-radius:10px;padding:0.85rem 1rem;font-size:0.88rem;font-weight:800;line-height:1.5;"></div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <button class="rpg-btn-green" id="btn-battle-attack" style="flex:1;">Cast Code Strike (Attack Monster)</button>
+          <button class="rpg-btn-blue" id="btn-battle-hint">Show Hint</button>
+        </div>
+        <div id="battle-hint-box" class="hidden" style="background:#eff6ff;border:1.5px solid #3b82f6;color:#1e3a8a;border-radius:8px;padding:0.65rem 0.9rem;font-size:0.84rem;font-weight:800;"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal-practice" class="modal-backdrop hidden">
+    <div class="modal-wood-window">
+      <div class="modal-wood-header">
+        <span id="practice-modal-title" style="font-family:var(--font-fantasy);font-weight:900;font-size:1rem;">Guided Practice (VS Code Training Editor)</span>
+        <button class="rpg-btn-red" id="btn-close-practice" style="padding:0.35rem 0.75rem;font-size:0.82rem;">Close</button>
+      </div>
+      <div style="background:#e8d3a7;border-bottom:2px solid #c59b5f;padding:0.55rem 1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.84rem;font-weight:800;">
+        <span id="practice-status-msg">Type the gray blueprint code shown inside the editor. Correct = Green, Wrong = Red.</span>
+        <span style="color:#78350f;">Tip: Type <code>!</code> + <code>Tab</code> to expand boilerplate</span>
+      </div>
+      <div class="guided-split">
+        <div class="vscode-shell" id="vscode-shell">
+          <div class="vscode-gutter" id="vscode-gutter"><div>1</div></div>
+          <div class="vscode-stage">
+            <pre class="guided-backdrop-layer" id="guided-backdrop-layer"></pre>
+            <textarea id="guided-textarea" class="guided-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          </div>
+        </div>
+        <div class="preview-browser-box">
+          <div class="preview-browser-top">
+            <span style="width:9px;height:9px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+            <span id="guided-tab-title" style="margin-left:0.35rem;">Live Preview</span>
+          </div>
+          <iframe id="guided-preview-frame" style="flex:1;width:100%;border:none;background:#ffffff;" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div style="padding:0.75rem 1rem;background:#edd9b0;border-top:2px solid #c59b5f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;">
+        <button class="rpg-btn-gold" id="btn-reset-practice" style="padding:0.5rem 1rem;font-size:0.85rem;">Reset Practice</button>
+        <button class="rpg-btn-green" id="btn-complete-practice" style="padding:0.55rem 1.25rem;font-size:0.9rem;">Complete Practice (+25 XP &amp; +15 Gold)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-project" class="modal-backdrop hidden">
+    <div class="modal-wood-window">
+      <div class="modal-wood-header">
+        <span id="project-modal-title" style="font-family:var(--font-fantasy);font-weight:900;font-size:1rem;">Build 3 Real Websites for Different Niches</span>
+        <button class="rpg-btn-red" id="btn-close-project" style="padding:0.35rem 0.75rem;font-size:0.82rem;">Close</button>
+      </div>
+      <div style="padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.9rem;">
+        <div class="niche-grid" id="niche-cards-grid"></div>
+        <div class="parchment-card" style="padding:0.85rem 1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+            <span id="active-niche-heading" style="font-weight:900;color:#78350f;font-size:0.95rem;">Niche 1: Developer Portfolio Website</span>
+            <span id="active-niche-badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:0.18rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:800;">In Progress</span>
+          </div>
+          <p id="project-goal-text" style="font-size:0.85rem;font-weight:700;margin-bottom:0.45rem;"></p>
+          <ul id="project-assigned-list" style="padding-left:1.25rem;font-size:0.82rem;font-weight:800;color:#1e3a8a;display:flex;flex-direction:column;gap:0.2rem;"></ul>
+        </div>
+        <div class="guided-split" style="padding:0;">
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <textarea id="project-code-input" class="battle-textarea" style="min-height:250px;" spellcheck="false" placeholder="Write your real niche website code here..."></textarea>
+            <div id="project-reqs-list" style="display:flex;flex-direction:column;gap:0.28rem;font-size:0.81rem;font-weight:800;"></div>
+          </div>
+          <div class="preview-browser-box" style="height:320px;">
+            <div class="preview-browser-top"><span id="project-filename-label">niche-website.html</span></div>
+            <iframe id="project-preview-frame" style="flex:1;width:100%;border:none;background:#ffffff;" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;">
+          <button class="rpg-btn-blue" id="btn-download-project" style="padding:0.55rem 1rem;font-size:0.85rem;">Download Niche Website (.html)</button>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <button class="rpg-btn-green" id="btn-submit-project" style="padding:0.55rem 1.15rem;font-size:0.88rem;">Verify &amp; Complete Niche Website (+60 XP)</button>
+            <button class="rpg-btn-gold hidden" id="btn-proceed-final-exam" style="padding:0.55rem 1.15rem;font-size:0.88rem;">Proceed to Final Graduation Test &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-shop" class="modal-backdrop hidden">
+    <div class="modal-wood-window" style="width:min(760px,95vw);">
+      <div class="modal-wood-header">
+        <span style="font-family:var(--font-fantasy);font-weight:900;font-size:1.05rem;">Academy Gold Shop</span>
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <span class="xp-pill" id="shop-gold-balance">Your Gold: 250</span>
+          <button class="rpg-btn-red" id="btn-close-shop" style="padding:0.35rem 0.75rem;font-size:0.82rem;">Close</button>
+        </div>
+      </div>
+      <div id="shop-items-grid" style="padding:1.15rem;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.9rem;"></div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-wood-window" style="width:min(480px,94vw);">
+      <div class="modal-wood-header">
+        <span style="font-family:var(--font-fantasy);font-weight:900;font-size:1.05rem;">Academy Settings</span>
+        <button class="rpg-btn-red" id="btn-close-settings" style="padding:0.35rem 0.75rem;font-size:0.82rem;">Close</button>
+      </div>
+      <div style="padding:1.25rem;display:flex;flex-direction:column;gap:0.9rem;">
+        <label style="display:flex;align-items:center;justify-content:space-between;font-weight:800;">
+          <span>Sound Effects</span>
+          <input type="checkbox" id="set-sound" checked style="width:18px;height:18px;" />
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;font-weight:800;">
+          <span>Bilingual Mode (Roman Urdu + English)</span>
+          <input type="checkbox" id="set-bilingual" checked style="width:18px;height:18px;" />
+        </label>
+        <button class="rpg-btn-blue" id="btn-settings-profile">Edit Student Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-profile" class="modal-backdrop hidden">
+    <div class="modal-wood-window" style="width:min(560px,95vw);">
+      <div class="modal-wood-header">
+        <span style="font-family:var(--font-fantasy);font-weight:900;font-size:1.05rem;">Student Profile Registration</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span id="profile-backend-badge" style="background:#0f172a;color:#4ade80;border:1px solid #22c55e;padding:0.2rem 0.55rem;border-radius:999px;font-size:0.72rem;font-weight:800;">Backend: Connecting...</span>
+          <button class="rpg-btn-red" id="btn-close-profile" style="padding:0.35rem 0.75rem;font-size:0.82rem;">Close</button>
+        </div>
+      </div>
+      <div style="padding:1.25rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.85rem;">
+        <p style="font-size:0.85rem;font-weight:700;color:#4a2c11;">Create your official Uqzera Academy Student Profile. Your records sync to the Uqzera Academy cloud backend and automatically populate your Course Certificates.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:800;color:#241205;margin-bottom:0.25rem;">Full Name *</label>
+            <input id="prof-input-fullname" type="text" placeholder="e.g. Test Student" style="width:100%;padding:0.55rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-weight:700;font-size:0.88rem;color:#241205;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:800;color:#241205;margin-bottom:0.25rem;">Father's Name *</label>
+            <input id="prof-input-fathername" type="text" placeholder="e.g. Test Father" style="width:100%;padding:0.55rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-weight:700;font-size:0.88rem;color:#241205;" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:800;color:#241205;margin-bottom:0.25rem;">Gender (Male / Female) *</label>
+            <div style="display:flex;gap:0.5rem;">
+              <label style="flex:1;display:flex;align-items:center;justify-content:center;gap:0.4rem;background:#fffbeb;border:2px solid #92400e;border-radius:8px;padding:0.5rem;font-weight:800;font-size:0.86rem;cursor:pointer;color:#241205;">
+                <input type="radio" name="prof-gender" value="Male" checked /> Male
+              </label>
+              <label style="flex:1;display:flex;align-items:center;justify-content:center;gap:0.4rem;background:#fffbeb;border:2px solid #92400e;border-radius:8px;padding:0.5rem;font-weight:800;font-size:0.86rem;cursor:pointer;color:#241205;">
+                <input type="radio" name="prof-gender" value="Female" /> Female
+              </label>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:800;color:#241205;margin-bottom:0.25rem;">NIC / CNIC Number (13 Digits) *</label>
+            <input id="prof-input-cnic" type="text" maxlength="15" placeholder="00000-0000000-0" style="width:100%;padding:0.55rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-family:var(--font-mono);font-weight:700;font-size:0.88rem;color:#241205;" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:800;color:#241205;margin-bottom:0.25rem;">Date of Birth *</label>
+            <input id="prof-input-dob" type="date" style="width:100%;padding:0.52rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-weight:700;font-size:0.86rem;color:#241205;background:#ffffff;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:800;color:#241205;margin-bottom:0.25rem;">City / Campus *</label>
+            <input id="prof-input-city" type="text" placeholder="e.g. Sample City" style="width:100%;padding:0.55rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-weight:700;font-size:0.88rem;color:#241205;" />
+          </div>
+        </div>
+        <div id="prof-student-id-card" class="hidden" style="background:#0f172a;color:#e2e8f0;border:2px solid #b47b2b;border-radius:10px;padding:0.7rem 0.9rem;font-size:0.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <span>Student Roll ID: <strong id="prof-display-uid" style="color:#ffd966;font-family:var(--font-mono);">UQZ-STU-001</strong></span>
+          <span style="color:#4ade80;font-weight:800;">Saved in Cloud Backend</span>
+        </div>
+        <div id="prof-form-error" class="hidden" style="background:#fef2f2;border:1.5px solid #ef4444;color:#b91c1c;padding:0.55rem 0.75rem;border-radius:8px;font-size:0.82rem;font-weight:800;"></div>
+        <button class="rpg-btn-green" id="btn-save-profile" style="width:100%;">Save Student Profile to Backend</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-certificate" class="modal-backdrop hidden">
+    <div class="modal-wood-window" style="width:min(820px,96vw);">
+      <div class="modal-wood-header">
+        <span style="font-family:var(--font-fantasy);font-weight:900;font-size:1.05rem;">Uqzera Official Course Certificate</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <button class="rpg-btn-gold" id="btn-load-cert-demo" style="padding:0.35rem 0.75rem;font-size:0.8rem;">Load Demo Sample</button>
+          <button class="rpg-btn-red" id="btn-close-certificate" style="padding:0.35rem 0.75rem;font-size:0.82rem;">Close</button>
+        </div>
+      </div>
+      <div style="padding:1.25rem;overflow-y:auto;">
+        <div id="cert-form-section" style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:800;color:#1e293b;margin-bottom:0.25rem;">Select Course *</label>
+              <select id="cert-select-course" style="width:100%;padding:0.58rem 0.75rem;border:1.5px solid #94a3b8;border-radius:8px;font-weight:700;font-size:0.88rem;color:#0f172a;background:#ffffff;"></select>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:800;color:#1e293b;margin-bottom:0.25rem;">Full Name *</label>
+              <input id="cert-input-fullname" type="text" placeholder="e.g. Test Student" style="width:100%;padding:0.58rem 0.75rem;border:1.5px solid #94a3b8;border-radius:8px;font-weight:700;font-size:0.9rem;color:#0f172a;" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 0.7fr 1fr;gap:0.75rem;">
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:800;color:#1e293b;margin-bottom:0.25rem;">Father's Name *</label>
+              <input id="cert-input-fathername" type="text" placeholder="e.g. Test Father" style="width:100%;padding:0.58rem 0.75rem;border:1.5px solid #94a3b8;border-radius:8px;font-weight:700;font-size:0.9rem;color:#0f172a;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:800;color:#1e293b;margin-bottom:0.25rem;">Gender *</label>
+              <select id="cert-select-gender" style="width:100%;padding:0.58rem 0.75rem;border:1.5px solid #94a3b8;border-radius:8px;font-weight:700;font-size:0.88rem;color:#0f172a;background:#ffffff;">
+                <option value="Male">Male (S/O)</option>
+                <option value="Female">Female (D/O)</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:800;color:#1e293b;margin-bottom:0.25rem;">CNIC Number (13 Digits) *</label>
+              <input id="cert-input-cnic" type="text" maxlength="15" placeholder="00000-0000000-0" style="width:100%;padding:0.58rem 0.75rem;border:1.5px solid #94a3b8;border-radius:8px;font-family:var(--font-mono);font-weight:600;font-size:0.9rem;color:#0f172a;" />
+            </div>
+          </div>
+          <div id="cert-form-error" class="hidden" style="background:#fef2f2;border:1.5px solid #ef4444;color:#b91c1c;padding:0.55rem 0.75rem;border-radius:8px;font-size:0.82rem;font-weight:800;"></div>
+          <button class="rpg-btn-green" id="btn-generate-cert" style="width:100%;">Generate Official Certificate</button>
+        </div>
+
+        <div id="cert-display-section" class="hidden">
+          <div id="cert-demo-notice" class="hidden" style="background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;padding:0.45rem 0.8rem;border-radius:8px;font-size:0.8rem;font-weight:800;margin-bottom:0.75rem;text-align:center;">
+            Demo Preview Mode — Complete all classes, build all 3 Niche Websites, and pass the Final Graduation Exam to earn your verified seal.
+          </div>
+          <div id="cert-printable-area" class="cert-paper-frame">
+            <div id="cert-bg-overlay" class="cert-watermark-overlay" aria-hidden="true"></div>
+            <div class="cert-inner-border">
+              <span class="cert-corner tl"></span>
+              <span class="cert-corner tr"></span>
+              <span class="cert-corner bl"></span>
+              <span class="cert-corner br"></span>
+              <div style="display:flex;justify-content:center;margin-bottom:0.35rem;">
+                <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M18 3L31 9V18C31 26.2 25.4 31.8 18 34C10.6 31.8 5 26.2 5 18V9L18 3Z" fill="#0f172a" stroke="#9a7428" stroke-width="2"/>
+                  <path d="M13 18L17 22L24 14" stroke="#f6f2e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.22em;color:#475569;margin-bottom:0.35rem;">UQZERA ACADEMY OF ENGINEERING &amp; AI</div>
+              <div class="cert-track-pill" id="cert-out-track-pill">FRONTEND WEB ENGINEERING</div>
+              <div class="cert-title-main">CERTIFICATE OF COMPLETION</div>
+              <div style="width:76px;height:1.5px;background:#9a7428;margin:0.45rem auto 0.85rem;"></div>
+              <p style="font-size:0.86rem;color:#334155;font-weight:600;">This is to formally certify that</p>
+              <div class="cert-recipient-name" id="cert-out-fullname">Test Student</div>
+              <div class="cert-meta-strip">
+                <span><span id="cert-out-relation">S/O</span>: <strong id="cert-out-fathername" style="color:#0f172a;">Test Father</strong></span>
+                <span>CNIC: <strong id="cert-out-cnic" style="color:#0f172a;font-family:var(--font-mono);">00000-0000000-0</strong></span>
+                <span id="cert-out-roll-wrap" class="hidden">Roll No: <strong id="cert-out-roll" style="color:#0f172a;font-family:var(--font-mono);"></strong></span>
+              </div>
+              <p style="font-size:0.86rem;color:#1e293b;font-weight:600;max-width:590px;margin:0 auto;line-height:1.55;">has fulfilled all academic requirements, practical coding assessments, three real-world production builds, and the Final Mastery Examination in</p>
+              <div class="cert-course-highlight" id="cert-out-course">HTML5 — Frontend Web (Beginner)</div>
+              <div class="cert-footer-row">
+                <div class="cert-sig-block">
+                  <div class="cert-sig-script" id="cert-out-date">December 3, 2026</div>
+                  <div style="font-size:0.69rem;color:#475569;font-weight:800;letter-spacing:0.08em;">DATE OF ISSUE</div>
+                </div>
+                <div>
+                  <svg width="52" height="58" viewBox="0 0 56 62" style="display:block;margin:0 auto 0.2rem;" aria-hidden="true">
+                    <path d="M20 38L15 58L24 52L28 58V38Z" fill="#7c5816"/>
+                    <path d="M36 38L41 58L32 52L28 58V38Z" fill="#9a7428"/>
+                    <circle cx="28" cy="24" r="18" fill="#0f172a" stroke="#9a7428" stroke-width="2"/>
+                    <circle cx="28" cy="24" r="13" fill="none" stroke="#f6f2e8" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                    <path d="M22 24L26 28L34 20" stroke="#f6f2e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  </svg>
+                  <div id="cert-out-id" style="font-family:var(--font-mono);font-size:0.68rem;color:#1e293b;font-weight:700;">ID: UQZ-HTML5-DEMO</div>
+                </div>
+                <div class="cert-sig-block">
+                  <div class="cert-sig-script">Uqzera Academic Board</div>
+                  <div style="font-size:0.69rem;color:#475569;font-weight:800;letter-spacing:0.08em;">DIRECTOR OF ENGINEERING</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+            <button class="rpg-btn-gold" id="btn-cert-edit" style="padding:0.55rem 1rem;font-size:0.85rem;">Edit Details</button>
+            <button class="rpg-btn-blue" id="btn-cert-print" style="padding:0.55rem 1rem;font-size:0.85rem;">Print / Save PDF</button>
+            <button class="rpg-btn-green" id="btn-cert-download-png" style="padding:0.55rem 1.15rem;font-size:0.85rem;">Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/supabase-backend.js"></script>
+  <script src="/js/curriculum.js"></script>
+  <script src="/js/certificates.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
