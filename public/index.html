@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Fira+Code:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
     /* Dark Cyber / Glassmorphic Auth Screen & Deep Dive Extensions */
     .screen-auth {
@@ -638,12 +641,12 @@
           <div>Student Roll ID: <strong id="acct-display-roll" style="color:#ffd966;font-family:var(--font-mono);">—</strong></div>
         </div>
 
-        <div class="parchment-card" style="padding:0.9rem;">
+        <form id="acct-pw-form" class="parchment-card" style="padding:0.9rem;">
           <h4 style="font-family:var(--font-fantasy);font-size:0.92rem;color:#78350f;margin-bottom:0.5rem;">Change Password</h4>
-          <input id="acct-new-password" type="password" placeholder="New password (min 6 characters)" style="width:100%;padding:0.55rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-weight:700;font-size:0.86rem;color:#241205;margin-bottom:0.55rem;" />
+          <input id="acct-new-password" type="password" placeholder="New password (min 6 characters)" style="width:100%;padding:0.55rem 0.75rem;border:2px solid #92400e;border-radius:8px;font-weight:700;font-size:0.86rem;color:#241205;margin-bottom:0.55rem;" autocomplete="new-password" required />
           <div id="acct-pw-msg" class="hidden" style="font-size:0.8rem;font-weight:800;margin-bottom:0.5rem;"></div>
-          <button class="rpg-btn-blue" id="btn-acct-change-pw" style="width:100%;padding:0.55rem;font-size:0.86rem;">Update Password</button>
-        </div>
+          <button type="submit" class="rpg-btn-blue" id="btn-acct-change-pw" style="width:100%;padding:0.55rem;font-size:0.86rem;">Update Password</button>
+        </form>
 
         <button class="rpg-btn-gold" id="btn-acct-edit-profile" style="width:100%;">Edit Academic Profile (CNIC &amp; Certificate Info)</button>
         <button class="rpg-btn-red" id="btn-acct-signout" style="width:100%;">Sign Out</button>
