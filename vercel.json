@@ -1,0 +1,11 @@
+{
+  "buildCommand": "echo 'static site - no build step'",
+  "outputDirectory": "public",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
